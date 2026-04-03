@@ -1,1 +1,142 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// --- 1. CONFIGURACIÓN DE ANGULAR MATERIAL ---
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+// --- 2. VARIABLES DE TEMA (DISEÑO ATÓMICO) ---
+:root {
+  // Modo Claro (Base)
+  --bg-color: #fafafa;
+  --surface-color: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --primary-color: #3f51b5;
+  --navbar-bg: #3f51b5;
+  --navbar-text: #ffffff;
+}
+
+.dark-theme {
+  // Modo Oscuro
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --border-color: #333333;
+  --primary-color: #bb86fc;
+  --navbar-bg: #1f1f1f;
+  --navbar-text: #bb86fc;
+
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$orange-palette,
+      theme-type: dark,
+    )
+  ));
+}
+
+// --- 3. ESTILOS GLOBALES Y RESETS ---
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+mat-icon {
+  color: inherit;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+// --- 4. ESTRUCTURA PRINCIPAL (LAYOUT) ---
+.main-wrapper {
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+mat-sidenav-container.mat-drawer-container {
+  background-color: var(--bg-color) !important;
+  flex: 1;
+
+  ::ng-deep .mat-sidenav-content {
+    background-color: var(--bg-color) !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.3s ease, color 0.3s ease !important;
+    display: block;
+    height: 100%;
+  }
+
+  ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+  }
+}
+
+// --- 5. COMPONENTES ESPECÍFICOS ---
+
+// Navbar (Toolbar)
+.mat-toolbar.mat-primary {
+  background-color: var(--navbar-bg) !important;
+  color: var(--navbar-text) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Sidebar (Sidenav)
+.custom-sidebar {
+  background-color: var(--surface-color) !important;
+  border-right: 1px solid var(--border-color) !important;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease !important;
+
+  // Elementos de la lista del menú
+  .mat-mdc-list-item-title {
+    color: var(--text-primary) !important;
+  }
+
+  .mat-mdc-list-item-icon {
+    color: var(--text-secondary) !important;
+  }
+
+  // Estado activo
+  .active {
+    color: var(--primary-color) !important;
+    .mat-mdc-list-item-icon {
+      color: var(--primary-color) !important;
+    }
+  }
+}
+
+// Contenedores de página y componentes de contenido
+.page-container {
+  padding: 24px;
+  min-height: 100%;
+  background-color: transparent !important;
+  box-sizing: border-box;
+}
+
+// Tarjetas y Botones básicos
+.mat-mdc-card {
+  background-color: var(--surface-color) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease;
+}
+
+.mat-mdc-button {
+  background-color: var(--surface-color) !important;
+}

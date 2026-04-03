@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+#Cosas del log con google
+src/environments/environment.ts

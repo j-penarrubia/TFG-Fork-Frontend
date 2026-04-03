@@ -1,0 +1,15 @@
+<div class="main-wrapper">
+  <app-navbar (toggleSidebar)="toggle()"></app-navbar>
+
+  <mat-sidenav-container class="sidenav-container" [class.menu-collapsed]="isCollapsed()">
+    <mat-sidenav mode="side" opened class="custom-sidebar">
+      <app-sidebar [isCollapsed]="isCollapsed()"></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

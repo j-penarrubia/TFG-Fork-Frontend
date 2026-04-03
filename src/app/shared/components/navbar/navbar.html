@@ -1,0 +1,9 @@
+<mat-toolbar color="primary" class="navbar-elevation">
+      <button mat-icon-button (click)="toggleSidebar.emit()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="logo">Mi Aplicación</span>
+      <button mat-icon-button (click)="themeService.toggleTheme()">
+        <mat-icon>{{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </mat-toolbar>
