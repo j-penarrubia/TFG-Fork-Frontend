@@ -3,14 +3,12 @@
 // --- 1. CONFIGURACIÓN DE ANGULAR MATERIAL ---
 html {
   height: 100%;
-  @include mat.theme((
-    color: (
-      primary: mat.$cyan-palette,
-      tertiary: mat.$orange-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
+  @include mat.theme((color: (primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
 }
 
 // --- 2. VARIABLES DE TEMA (DISEÑO ATÓMICO) ---
@@ -35,15 +33,12 @@ html {
   --border-color: #333333;
   --primary-color: #bb86fc;
   --navbar-bg: #1f1f1f;
-  --navbar-text: #bb86fc;
+  --navbar-text: #ffffff;
 
-  @include mat.theme((
-    color: (
-      primary: mat.$cyan-palette,
-      tertiary: mat.$orange-palette,
-      theme-type: dark,
-    )
-  ));
+  @include mat.theme((color: (primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+        theme-type: dark,
+      )));
 }
 
 // --- 3. ESTILOS GLOBALES Y RESETS ---
@@ -97,6 +92,15 @@ mat-sidenav-container.mat-drawer-container {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+.mat-toolbar.mat-primary .mat-mdc-icon-button,
+.mat-toolbar.mat-primary .mat-icon {
+  color: #ffffff;
+}
+
+.mat-toolbar .menu-btn {
+  margin-left: auto !important;
+}
+
 // Sidebar (Sidenav)
 .custom-sidebar {
   background-color: var(--surface-color) !important;
@@ -115,6 +119,7 @@ mat-sidenav-container.mat-drawer-container {
   // Estado activo
   .active {
     color: var(--primary-color) !important;
+
     .mat-mdc-list-item-icon {
       color: var(--primary-color) !important;
     }

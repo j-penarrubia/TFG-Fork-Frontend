@@ -1,5 +1,5 @@
 $sidebar-expanded: 260px;
-$sidebar-collapsed: 70px;
+$sidebar-collapsed: 60px;
 $transition-speed: 0.3s;
 $transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -51,7 +51,9 @@ $transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 app-sidebar {
-  display: block;
+  display: flex;         // flex en lugar de block
+  flex-direction: column;
   width: 100%;
-  overflow: hidden;
+  height: 100%;          // propaga la altura
+  overflow-x: hidden;    // solo bloquea el eje X, no rompe sticky ni flex
 }
